@@ -15,8 +15,8 @@ public class Documento {
     public static final String CONTRATTO_CONTO_TERMICO = "conto_termico";
     
     // Tipologia preventivo
-    public static final String PREVENTIVO_COLONNINA = "backup";
-    public static final String PREVENTIVO_BACKUP = "colonnina";
+    public static final String PREVENTIVO_COLONNINA = "colonnina";
+    public static final String PREVENTIVO_BACKUP = "backup";
 
     // Finanziamenti
     public static final String FINANZIAMENTO_NO = "";

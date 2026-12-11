@@ -122,10 +122,8 @@
                                         <option value="<%=Documento.CONTRATTO_ACCUMULO%>" <%=contratto_tipologia.equals(Documento.CONTRATTO_ACCUMULO) ? "selected" : ""%>>Accumulo</option>
                                         <option value="<%=Documento.CONTRATTO_FOTOVOLTAICO_ACCUMULO_CONTO_TERMICO%>" <%=contratto_tipologia.equals(Documento.CONTRATTO_FOTOVOLTAICO_ACCUMULO_CONTO_TERMICO) ? "selected" : ""%>>Fotovoltaico + Accumulo + Conto Termico</option>
                                         <option value="<%=Documento.CONTRATTO_CONTO_TERMICO%>" <%=contratto_tipologia.equals(Documento.CONTRATTO_CONTO_TERMICO) ? "selected" : ""%>>Conto Termico</option>
-                                        <% if(tipo.equals(Documento.TIPO_PREVENTIVO)){%>
-                                            <option value="<%=Documento.PREVENTIVO_COLONNINA%>" <%=contratto_tipologia.equals(Documento.PREVENTIVO_COLONNINA) ? "selected" : ""%>>Colonnina</option>
-                                            <option value="<%=Documento.PREVENTIVO_BACKUP%>" <%=contratto_tipologia.equals(Documento.PREVENTIVO_BACKUP) ? "selected" : ""%>>Backup</option>
-                                        <%}%>
+                                        <option value="<%=Documento.PREVENTIVO_COLONNINA%>" <%=contratto_tipologia.equals(Documento.PREVENTIVO_COLONNINA) ? "selected" : ""%>>Colonnina</option>
+                                        <option value="<%=Documento.PREVENTIVO_BACKUP%>" <%=contratto_tipologia.equals(Documento.PREVENTIVO_BACKUP) ? "selected" : ""%>>Backup</option>
                                     </select>
                                 </td>
                             </tr>

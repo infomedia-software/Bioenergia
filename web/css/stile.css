@@ -375,14 +375,17 @@ input[type=number]{
     color: #0f5eea;
 }
 
-#menu a.attivo {
-    background: #eaf2ff;
+#menu a.attivo,
+#menu a.attivo:hover {
+    background: #e0edff;
     color: #0f5eea;
-    border-color: #cfe0ff;
-    box-shadow: none;
+    border-color: #b9d3ff;
+    box-shadow: inset 3px 0 0 #0f5eea;
+    font-weight: 600;
 }
 
-#menu a.attivo i {
+#menu a.attivo i,
+#menu a.attivo:hover i {
     color: #0f5eea;
 }
 

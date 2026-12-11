@@ -3,12 +3,10 @@
 <%
     
     Soggetto utente=(Soggetto)session.getAttribute("utente");
-    String pagina=request.getRequestURI();
+    String pagina=request.getRequestURI()+(request.getQueryString()!=null ? "?"+request.getQueryString() : "");
     String tipologia=Utility.elimina_null(request.getParameter("tipologia"));
     boolean menu_anagrafiche=pagina.endsWith("lista_soggetto.jsp") || pagina.endsWith("lista_utente.jsp");
-    boolean menu_configurazione=pagina.endsWith("macchine.jsp") || pagina.endsWith("lavorazioni.jsp") || pagina.endsWith("lista_job_categoria.jsp") || pagina.endsWith("lavorazione_categorie.jsp") || pagina.endsWith("carta_categorie.jsp") || pagina.endsWith("impostazioni.jsp");
     boolean menu_cliente=pagina.endsWith("lista_soggetto.jsp") && tipologia.equals("CLIENTE");
-    boolean menu_fornitore=pagina.endsWith("lista_soggetto.jsp") && tipologia.equals("FORNITORE");
 %>
 <jsp:include page="_loader.jsp"></jsp:include>
 

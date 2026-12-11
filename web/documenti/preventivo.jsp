@@ -470,6 +470,8 @@
                                     <option value="<%=Documento.CONTRATTO_ACCUMULO%>" <%=d.getContratto_tipologia().equals(Documento.CONTRATTO_ACCUMULO) ? "selected" : ""%>>Accumulo</option>
                                     <option value="<%=Documento.CONTRATTO_FOTOVOLTAICO_ACCUMULO_CONTO_TERMICO%>" <%=d.getContratto_tipologia().equals(Documento.CONTRATTO_FOTOVOLTAICO_ACCUMULO_CONTO_TERMICO) ? "selected" : ""%>>Fotovoltaico + Accumulo + Conto Termico</option>
                                     <option value="<%=Documento.CONTRATTO_CONTO_TERMICO%>" <%=d.getContratto_tipologia().equals(Documento.CONTRATTO_CONTO_TERMICO) ? "selected" : ""%>>Conto Termico</option>
+                                    <option value="<%=Documento.PREVENTIVO_COLONNINA%>" <%=d.getContratto_tipologia().equals(Documento.PREVENTIVO_COLONNINA) ? "selected" : ""%>>Colonnina</option>
+                                    <option value="<%=Documento.PREVENTIVO_BACKUP%>" <%=d.getContratto_tipologia().equals(Documento.PREVENTIVO_BACKUP) ? "selected" : ""%>>Backup</option>
                                 </select>
                             </label>
                         </td>
