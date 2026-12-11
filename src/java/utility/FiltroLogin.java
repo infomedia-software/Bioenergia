@@ -47,6 +47,7 @@ public class FiltroLogin implements Filter {
             pagina.contains("__nuovo_allegato.jsp") ||
             pagina.contains("__upload.jsp") ||
             pagina.contains("_importazioni.jsp") ||
+            pagina.contains("/apri_ticket") ||
             pagina.contains("/img/")){
             chain.doFilter(request,response);
             return;

@@ -168,7 +168,7 @@
         ArrayList<String> ccn=new ArrayList<String>();
         ArrayList<String> allegati=new ArrayList<String>();
 
-        //destinatari.add("info@bioenergia.srl");
+        destinatari.add("assistenza@bioenergia.srl");
         destinatari.add("assistenza@gestendo.it");
 
 
