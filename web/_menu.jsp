@@ -72,11 +72,12 @@
         <i class="fa-solid fa-ticket"></i>
             <span>Ticket</span>
         </a>
-
-        <a href="<%=Utility.url%>/interventi/index.jsp?tipologia=SOPRALLUOGO" class="<%=pagina.contains("/interventi/") && pagina.contains("tipologia=SOPRALLUOGO") ? "attivo" : ""%>">
-            <i class="fa-solid fa-clipboard-check"></i>
-            <span>Sopralluoghi</span>
-        </a>
+        <% if(utente.is_amministratore() || utente.equals("GESTORE_SOPRALLUOGHI") || utente.is_tecnico()){%>
+            <a href="<%=Utility.url%>/interventi/index.jsp?tipologia=SOPRALLUOGO" class="<%=pagina.contains("/interventi/") && pagina.contains("tipologia=SOPRALLUOGO") ? "attivo" : ""%>">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Sopralluoghi</span>
+            </a>
+        <%}%>
     <%}%>
     <% if(utente.is_amministratore() || utente.is_gestore()){%>
     <div class="menu-gruppo <%=menu_anagrafiche ? "aperto" : ""%>">

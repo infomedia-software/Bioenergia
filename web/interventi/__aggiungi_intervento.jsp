@@ -169,7 +169,7 @@
         ArrayList<String> allegati=new ArrayList<String>();
 
         destinatari.add("assistenza@bioenergia.srl");
-        destinatari.add("assistenza@gestendo.it");
+        //destinatari.add("assistenza@gestendo.it");
 
 
         String oggetto_mail="Bioenergia - Nuovo ticket di assistenza n. "+id_intervento;

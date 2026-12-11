@@ -156,6 +156,7 @@
                                     <option value="AMMINISTRATORE" <%=Utility.selected_se_uguali(utente.getRuolo(),"AMMINISTRATORE")%>>Amministratore</option>
                                     <option value="CONSULENTE" <%=Utility.selected_se_uguali(utente.getRuolo(),"CONSULENTE")%>>Consulente</option>
                                     <option value="GESTORE" <%=Utility.selected_se_uguali(utente.getRuolo(),"GESTORE")%>>Gestore</option>
+                                    <option value="GESTORE_SOPRALLUOGHI" <%=Utility.selected_se_uguali(utente.getRuolo(),"GESTORE_SOPRALLUOGHI")%>>Gestore Sopralluoghi</option>
                                     <option value="TECNICO" <%=Utility.selected_se_uguali(utente.getRuolo(),"TECNICO")%>>Tecnico</option>
                                 </select>
                             </div>
