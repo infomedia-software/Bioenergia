@@ -4,7 +4,10 @@ import enums.SoggettoTipologia;
 import utility.Utility;
 
 public class Soggetto {
-
+    public static String categoria_idraulico=Intervento.sottotipologia_idraulico;
+    public static String categoria_elettrico=Intervento.sottotipologia_elettrico;
+    public static String categoria_clima=Intervento.sottotipologia_clima;
+    
     private String id;
     private String privato_azienda;
     private String codice;
@@ -12,6 +15,7 @@ public class Soggetto {
     private String password;
     private SoggettoTipologia tipologia;
     private String ruolo;
+    private String categoria;
     private String ragione_sociale;
     private String alias;
     private String nome; 
@@ -71,6 +75,10 @@ public class Soggetto {
         return ruolo.equals("GESTORE");
     }
     
+    public boolean is_tecnico(){
+        return ruolo.equals("TECNICO");
+    }
+    
     
     public Soggetto(){
         this.id="";
@@ -113,6 +121,12 @@ public class Soggetto {
     public String toString(){
         if(tipologia.equals(SoggettoTipologia.UTENTE.name())) return (Utility.elimina_null(cognome)+" "+Utility.elimina_null(nome)).trim();
         if(privato_azienda.equals("azienda")) return Utility.elimina_null(ragione_sociale);
+        if(ruolo.equals("TECNICO")){
+            if(ragione_sociale.equals(""))
+                return (Utility.elimina_null(cognome)+" "+Utility.elimina_null(nome)).trim();
+            else
+                return ragione_sociale+" - "+(Utility.elimina_null(cognome)+" "+Utility.elimina_null(nome)).trim();
+        }
         return (Utility.elimina_null(cognome)+" "+Utility.elimina_null(nome)).trim();
     }
     
@@ -551,7 +565,25 @@ public class Soggetto {
     public void setLuogo_nascita(String luogo_nascita) {
         this.luogo_nascita = luogo_nascita;
     }
-     
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
     
+    
+     
+    public boolean is_tecnico_elettrico(){
+        return categoria.contains(categoria_elettrico);
+    }
+    public boolean is_tecnico_idraulico(){
+        return categoria.contains(categoria_idraulico);
+    }
+    public boolean is_tecnico_clima(){
+        return categoria.contains(categoria_clima);
+    }
     
 }

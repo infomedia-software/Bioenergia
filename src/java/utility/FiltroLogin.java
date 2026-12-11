@@ -35,6 +35,18 @@ public class FiltroLogin implements Filter {
             pagina.endsWith("/errore.jsp") ||
             pagina.contains("/css/") ||
             pagina.contains("/js/") ||
+            pagina.endsWith("_menu.jsp") ||
+            pagina.endsWith("ticket_login.jsp") ||
+            pagina.endsWith("ticket_cliente.jsp") ||
+            pagina.endsWith("__login_ticket.jsp") ||
+            pagina.endsWith("/interventi/aggiungi_intervento.jsp") ||
+            pagina.contains("/interventi/__aggiungi_intervento.jsp") ||
+            pagina.contains("/interventi/_aggiungi_allegato.jsp") ||
+            pagina.contains("/interventi/intervento_conferma.jsp") ||
+            pagina.contains("_nuovo_allegato.jsp") ||
+            pagina.contains("__nuovo_allegato.jsp") ||
+            pagina.contains("__upload.jsp") ||
+            pagina.contains("_importazioni.jsp") ||
             pagina.contains("/img/")){
             chain.doFilter(request,response);
             return;

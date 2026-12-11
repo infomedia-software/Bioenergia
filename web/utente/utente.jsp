@@ -1,3 +1,4 @@
+<%@page import="java.util.List"%>
 <%@page import="beans.Soggetto"%>
 <%@page import="gestioneDB.GestioneSoggetto"%>
 <%@page import="utility.Utility"%>
@@ -20,9 +21,11 @@
         return;
     }
     
-
     String nome_completo=(Utility.elimina_null(utente.getNome())+" "+Utility.elimina_null(utente.getCognome())).trim();
     String titolo=nome_completo.equals("") ? "Nuovo utente" : nome_completo;
+    String ruolo="";
+    if(utente.is_tecnico())
+        ruolo=utente.getRuolo();
 %>
 <html>
     <head>
@@ -34,7 +37,7 @@
                 var id_utente=$(inField).attr("id_utente");
                 var campo_da_modificare=$(inField).attr("campo_da_modificare");
                 var new_valore=inField.value;
-
+                var refresh=inField.getAttribute("refresh");
                 if(campo_da_modificare==="stato" && new_valore==="-1"){
                     if(!confirm("Procedere alla cancellazione dell'utente?"))
                         return;
@@ -60,18 +63,13 @@
                     success:function(msg){
                         if(campo_da_modificare==="stato" && new_valore==="-1")
                             window.location="<%=Utility.url%>/utente/lista_utente.jsp";
+                        if(refresh=="si")
+                            location.reload();
                     },
                     error:function(){
                         alert("Errore durante il salvataggio dell'utente");
                     }
                 });
-            }
-
-            function modifica_privilegio(inField){
-                var privilegio=$(inField).attr("privilegio");
-                var valore=inField.checked ? "si" : "";
-                alert("DA IMPLEMENTARE");
-              
             }
 
             function mostra_password(){
@@ -95,6 +93,18 @@
                     }
                 });
             }
+            
+            function modifica_categoria_tecnico(){
+                var categorie=[];
+
+                $(".categoria_tecnico:checked").each(function(){
+                    categorie.push($(this).val());
+                });
+
+                $("#categoria_tecnico").val(categorie.join(","));
+
+                modifica_utente(document.getElementById("categoria_tecnico"));
+            }
            
         </script>
     </head>
@@ -104,7 +114,7 @@
             <div id="content">
                 <h1><%=titolo%></h1>
                 <div class="box">
-                    <a class="pulsante" href="<%=Utility.url%>/utente/lista_utente.jsp"><i class="fa-solid fa-arrow-left"></i> Torna alla lista</a>
+                    <a class="pulsante" href="<%=Utility.url%>/utente/lista_utente.jsp?ruolo=<%=ruolo%>"><i class="fa-solid fa-arrow-left"></i> Torna alla lista</a>
                     <button type="button" class="pulsante cancella float-right" onclick="modifica_utente(this)" campo_da_modificare="stato" id_utente="<%=id_utente%>" value="-1"><i class="fa-solid fa-trash"></i> Cancella</button>
                     <div class="clear"></div>
                 </div>
@@ -115,6 +125,11 @@
                             <h3>Dati anagrafici</h3>
                             <div class="etichetta">Codice</div>
                             <div class="valore"><input type="text" value="<%=Utility.elimina_null(utente.getCodice())%>" campo_da_modificare="codice" id_utente="<%=id_utente%>" onchange="modifica_utente(this)"></div>
+                            
+                            <% if(utente.is_tecnico()){%>
+                                <div class="etichetta">Ditta</div>
+                                <div class="valore"><input type="text" value="<%=Utility.elimina_null(utente.getRagione_sociale())%>" campo_da_modificare="ragione_sociale" id_utente="<%=id_utente%>" onchange="modifica_utente(this)"></div>
+                            <%}%>
                             <div class="etichetta">Nome</div>
                             <div class="valore"><input type="text" value="<%=Utility.elimina_null(utente.getNome())%>" campo_da_modificare="nome" id_utente="<%=id_utente%>" onchange="modifica_utente(this)"></div>
                             <div class="etichetta">Cognome</div>
@@ -137,12 +152,35 @@
                             
                            <div class="etichetta">Ruolo</div>
                             <div class="valore">
-                                <select campo_da_modificare="ruolo" id_utente="<%=id_utente%>" onchange="modifica_utente(this)">
+                                <select campo_da_modificare="ruolo" id_utente="<%=id_utente%>" refresh="si" onchange="modifica_utente(this)">
                                     <option value="AMMINISTRATORE" <%=Utility.selected_se_uguali(utente.getRuolo(),"AMMINISTRATORE")%>>Amministratore</option>
                                     <option value="CONSULENTE" <%=Utility.selected_se_uguali(utente.getRuolo(),"CONSULENTE")%>>Consulente</option>
                                     <option value="GESTORE" <%=Utility.selected_se_uguali(utente.getRuolo(),"GESTORE")%>>Gestore</option>
+                                    <option value="TECNICO" <%=Utility.selected_se_uguali(utente.getRuolo(),"TECNICO")%>>Tecnico</option>
                                 </select>
                             </div>
+                                
+                            <% if(utente.is_tecnico()){
+                                String categoria=Utility.elimina_null(utente.getCategoria());
+                                List<String> categorie=java.util.Arrays.asList(categoria.split(","));
+                            %>
+                                <div class="etichetta">Categoria Tecnico</div>
+                                <div class="valore">
+                                    <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+                                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                                            <input type="checkbox" class="categoria_tecnico" value="<%=Soggetto.categoria_elettrico%>" <%=categorie.contains(Soggetto.categoria_elettrico)?"checked":""%> onchange="modifica_categoria_tecnico();" style="margin:0;">
+                                            Elettrico
+                                        </label>
+
+                                        <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                                            <input type="checkbox" class="categoria_tecnico" value="<%=Soggetto.categoria_idraulico%>" <%=categorie.contains(Soggetto.categoria_idraulico)?"checked":""%> onchange="modifica_categoria_tecnico();" style="margin:0;">
+                                            Idraulico
+                                        </label>
+                                    </div>
+
+                                    <input type="hidden" id="categoria_tecnico" campo_da_modificare="categoria" id_utente="<%=id_utente%>" value="<%=categoria%>">
+                                </div>
+                            <%}%>
                                 
                             <div class="etichetta">Nome utente</div>
                             <div class="valore"><input type="text" value="<%=Utility.elimina_null(utente.getNome_utente())%>" campo_da_modificare="nome_utente" id_utente="<%=id_utente%>" onchange="modifica_utente(this)" autocomplete="off"></div>

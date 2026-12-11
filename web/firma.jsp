@@ -1,3 +1,5 @@
+<%@page import="gestioneDB.GestioneIntervento"%>
+<%@page import="beans.Intervento"%>
 <%@page import="beans.Finanziamento"%>
 <%@page import="gestioneDB.GestioneFinanziamento"%>
 <%@page import="gestioneDB.GestioneDocumento"%>
@@ -15,16 +17,21 @@
 
     String id_documento=Utility.elimina_null(request.getParameter("id_documento"));
     String id_finanziamento=Utility.elimina_null(request.getParameter("id_finanziamento"));
+    String id_intervento=Utility.elimina_null(request.getParameter("id_intervento"));
     String campo_da_modificare=Utility.elimina_null(request.getParameter("campo_da_modificare"));
     String nuova_firma=Utility.elimina_null(request.getParameter("nuova_firma"));
 
     Documento d=null;
     Finanziamento f=null;
+    Intervento i=null;
+    
     String title="";
     if(!id_documento.equals("")) 
         d=GestioneDocumento.getIstanza().get_documento(id_documento);
     if(!id_finanziamento.equals(""))
         f=GestioneFinanziamento.getIstanza().get_finanziamento(id_finanziamento);
+    if(!id_intervento.equals(""))
+        i=GestioneIntervento.getIstanza().get_intervento(id_intervento);
         
     String firma="";
     if(d!=null){
@@ -35,11 +42,17 @@
     if(f!=null)
         title=f.toString();
     
+    if(i!=null)
+        title=i.toString();
+    
     if(campo_da_modificare.equals("firma_mandante"))
         firma=d.getFirma_mandante();
     
     if(campo_da_modificare.equals("firma_garante"))
         firma=f.getFirma_garante();
+    
+    if(campo_da_modificare.equals("firma_cliente"))
+        firma=i.getFirma_cliente();
 %>
 
 <!doctype html>
@@ -167,10 +180,21 @@
             <%if(firma==null || firma.equals("") || nuova_firma.equals("si")){%>
 
                 <div class="box">
-
-                    <a class="pulsante float-left" href="<%=Utility.url%>/documenti/documento.jsp?id_documento=<%=id_documento%>">
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </a>
+                    <% if(!id_documento.equals("")){%>
+                        <a class="pulsante float-left" href="<%=Utility.url%>/documenti/documento.jsp?id_documento=<%=id_documento%>">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    <%}%>
+                    <% if(!id_finanziamento.equals("")){%>
+                        <a class="pulsante float-left" href="<%=Utility.url%>/finanziamenti/finanziamento.jsp?id_finanziamento=<%=id_finanziamento%>">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    <%}%>
+                    <% if(!id_intervento.equals("")){%>
+                        <a class="pulsante float-left" href="<%=Utility.url%>/interventi/intervento.jsp?id_intervento=<%=id_intervento%>">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    <%}%>
 
                     <button type="button" class="pulsante verde" onclick="salvaFirma()">
                         <i class="fa fa-save"></i>
@@ -338,7 +362,9 @@
                         <% if(!id_finanziamento.equals("")){%>
                             function_modifica_finanziamento('<%=id_finanziamento%>','<%=campo_da_modificare%>',dataURL,'si');
                         <%}%>
-
+                        <% if(!id_intervento.equals("")){%>
+                            function_modifica_intervento('<%=id_intervento%>','<%=campo_da_modificare%>',dataURL,'si');
+                        <%}%>
                     }
 
 
@@ -347,6 +373,9 @@
                     }
                     function aggiorna_finanziamento(){
                         location.href="<%=Utility.url%>/finanziamenti/finanziamento.jsp?id_finanziamento=<%=id_finanziamento%>";
+                    }
+                    function aggiorna_intervento(){
+                        location.href="<%=Utility.url%>/interventi/intervento.jsp?id_intervento=<%=id_intervento%>";
                     }
                 </script>
 
@@ -363,7 +392,7 @@
                             <i class="fa-solid fa-arrow-left"></i>
                         </a>
                     <%}%>
-                    <a class="pulsante verde" href="<%=Utility.url%>/firma.jsp?id_documento=<%=id_documento%>&id_finanziamento=<%=id_finanziamento%>&campo_da_modificare=<%=campo_da_modificare%>&nuova_firma=si">
+                    <a class="pulsante verde" href="<%=Utility.url%>/firma.jsp?id_documento=<%=id_documento%>&id_finanziamento=<%=id_finanziamento%>&id_intervento=<%=id_intervento%>&campo_da_modificare=<%=campo_da_modificare%>&nuova_firma=si">
                         <i class="fa fa-plus"></i>
                         Nuova Firma
                     </a>

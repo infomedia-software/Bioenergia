@@ -67,18 +67,19 @@
 
 <%pdf.newPage();%>
 
-<jsp:include page="_pagina5.jsp"/>
+<% if(!documento.is_contratto_conto_termico()){%>
+    <jsp:include page="_pagina5.jsp"/>
 
-<%pdf.newPage();%>
+    <%pdf.newPage();%>
 
-<jsp:include page="_pagina6.jsp"/>
+    <jsp:include page="_pagina6.jsp"/>
 
-<%pdf.newPage();%>
+    <%pdf.newPage();%>
 
-<jsp:include page="_pagina7.jsp"/>
+    <jsp:include page="_pagina7.jsp"/>
 
-<%pdf.newPage();%>
-
+    <%pdf.newPage();%>
+<%}%>
 <% if(documento.is_contratto_fotovoltaico() || documento.is_contratto_fotovoltaico_accumulo() || documento.is_contratto_fotovoltaico_accumulo_conto_termico()){%>
     <jsp:include page="_pagina8.jsp"/>
 
@@ -88,10 +89,10 @@
 
     <%pdf.newPage();%>  
 <%}%>
-
-<jsp:include page="_pagina10.jsp"/>
-
-<%pdf.newPage();%>
+<% if(!documento.is_contratto_conto_termico()){%>
+    <jsp:include page="_pagina10.jsp"/>
+    <%pdf.newPage();%>
+<%}%>
 
 <% if(documento.is_contratto_fotovoltaico() || documento.is_contratto_fotovoltaico_accumulo() || documento.is_contratto_fotovoltaico_accumulo_conto_termico()){%>
     <jsp:include page="_pagina11.jsp"/>

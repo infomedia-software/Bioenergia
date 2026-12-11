@@ -17,6 +17,7 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.Locale;
@@ -230,6 +231,10 @@ public class Utility {
             toReturn= " checked=\"true\" ";
         }
         return toReturn;
+    }
+    
+    public static boolean checkbox_selezionata(String campo,String valore){
+        return Arrays.asList(Utility.elimina_null(campo).split(",")).contains(valore);
     }
     
     

@@ -1,6 +1,8 @@
+<%@page import="beans.Soggetto"%>
 <%@page import="utility.Utility"%>
 
 <%
+    Soggetto utente=(Soggetto)session.getAttribute("utente");
     String idrif=Utility.elimina_null(request.getParameter("idrif"));
     String rif=Utility.elimina_null(request.getParameter("rif"));    
 %>
@@ -19,14 +21,18 @@
                 if (file.size > maxFileSize) {
                     alert("Il file è troppo grande (max 10 MB).");
                     isValid = false;
-                    location.reload();
-                    return false; // esce dal ciclo each
+                    <% if(utente!=null){%>
+                        location.reload();
+                        return false; // esce dal ciclo each
+                    <%}%>
                 }
                 if (!allowedExtensions.exec(file.name)) {
                     alert("Formato file non supportato. Sono accettati solo .pdf, .doc, .docx, .xls, .xlsx, .csv, .jpg, .jpeg, .gif, .webp, .png, .mp4, .mov, .avi, .mkv.");
                     isValid = false;
-                    location.reload();
-                    return false;
+                    <% if(utente!=null){%>
+                        location.reload();
+                        return false;
+                    <%}%>
                 }
             });
 

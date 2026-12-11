@@ -70,12 +70,11 @@
                 <a class="pulsante" href="<%=Utility.url%>/documenti/index.jsp?tipo=<%=d.getTipo()%>">
                     <i class="fa-solid fa-arrow-left"></i>Torna alla Lista
                 </a>
-                <% if(d.is_contratto()){%>
-                    <% if(d.is_contratto_accumulo() || d.is_contratto_fotovoltaico() || d.is_contratto_fotovoltaico_accumulo() || d.is_contratto_fotovoltaico_accumulo_conto_termico()){%>
-                        <button class="pulsante float-right" style="background:#e67e22;color:white;" onclick="window.open('<%=Utility.url%>/pdf/documento/pdf_documento.jsp?id_documento=<%=id_documento%>')">
-                            <i class="fa-solid fa-file-contract"></i> PDF <% if(d.is_contratto_accumulo()){%>ACCUMULO<%}else{%> FOTOVOLTAICO<%}%>
-                        </button>
-                    <%}%>
+                <% if(d.is_contratto()){%>      
+                    <button class="pulsante float-right" style="background:#e67e22;color:white;" onclick="window.open('<%=Utility.url%>/pdf/documento/pdf_documento.jsp?id_documento=<%=id_documento%>')">
+                        <i class="fa-solid fa-file-contract"></i> PDF CONTRATTO
+                    </button>
+
                     <% if(d.is_contratto_conto_termico() || d.is_contratto_fotovoltaico_accumulo_conto_termico()){%>
                         <button class="pulsante float-right" style="background:#16a34a;color:white;" onclick="window.open('<%=Utility.url%>/pdf/conto_termico/pdf_conto_termico.jsp?id_documento=<%=id_documento%>')">
                             <i class="fa-solid fa-file-pdf"></i> PDF CONTO TERMICO

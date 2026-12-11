@@ -1,7 +1,7 @@
 <%@page import="utility.Utility"%>
 <%
     String tipologia = Utility.elimina_null(request.getParameter("tipologia"));
-
+    String ruolo = Utility.elimina_null(request.getParameter("ruolo"));
     if(tipologia.equals(""))
         tipologia = "CLIENTE";
 
@@ -14,8 +14,8 @@
     else if(tipologia.equals("UTENTE"))
         prefisso = "U";
     
-    String ruolo="";
-    if(tipologia.equals("UTENTE")){
+    
+    if(tipologia.equals("UTENTE") && ruolo.equals("")){
         ruolo="CONSULENTE";
     }
 

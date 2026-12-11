@@ -22,6 +22,12 @@ body {
     text-rendering: optimizeLegibility;
 }
 
+@media(max-width:767px){
+    .no_mobile {
+        display: none !important;
+    }
+}
+
 :root {
     --colore-primario: #0f5eea;
     --colore-primario-hover: #0b4fc7;
@@ -2064,4 +2070,1099 @@ input[type="radio"] {
     .tabella_consensi td {
         min-width: 180px;
     }
+}
+
+.tabs-contratto{
+    display:flex;
+    gap:8px;
+    border-bottom:2px solid #e5e7eb;
+    padding:0 5px;
+}
+
+.tabs-contratto .tab{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 22px;
+    border:0;
+    border-bottom:3px solid transparent;
+    background:transparent;
+    color:#64748b;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    margin-bottom:-2px;
+    transition:all .2s;
+}
+
+.tabs-contratto .tab:hover{
+    color:#089ae9;
+    background:#f0f9ff;
+}
+
+.tabs-contratto .tab.attivo{
+    color:#089ae9;
+    border-bottom-color:#089ae9;
+    background:#f0f9ff;
+}
+
+/* interventi lista */
+.interventi-tabella{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.interventi-tabella td{
+    vertical-align:middle;
+}
+
+.interventi-tabella .testo-secondario{
+    color:#777;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.interventi-tabella .numero-intervento{
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.interventi-tabella .situazione{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:5px;
+    font-size:12px;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.interventi-tabella .priorita{
+    display:inline-block;
+    padding:4px 8px;
+    border-radius:5px;
+    font-size:11px;
+    font-weight:600;
+}
+
+.interventi-tabella .priorita-URGENTE{
+    background:#fce8e6;
+    color:#c62828;
+}
+
+.interventi-tabella .priorita-ALTA{
+    background:#fff0d7;
+    color:#e07800;
+}
+
+.interventi-tabella .priorita-NORMALE{
+    background:#e8f3ff;
+    color:#1976d2;
+}
+
+.interventi-tabella .priorita-BASSA{
+    background:#edf5ed;
+    color:#388e3c;
+}
+.interventi-filtri{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:15px;
+    align-items:end;
+}
+
+.interventi-filtri .filtro{
+    min-width:0;
+}
+
+.interventi-filtri label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color:#555;
+    margin-bottom:6px;
+}
+
+.interventi-filtri input,
+.interventi-filtri select{
+    width:100%;
+    height:39px;
+    padding:8px 10px;
+    box-sizing:border-box;
+    border:1px solid #ddd;
+    border-radius:6px;
+    background:#fff;
+}
+
+.interventi-filtri .filtro-azioni{
+    display:flex;
+    align-items:end;
+}
+
+.interventi-filtri .filtro-azioni button{
+    height:39px;
+    width:100%;
+}
+
+@media(max-width:1100px){
+    .interventi-filtri{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px){
+    .interventi-filtri{
+        grid-template-columns:1fr;
+    }
+}
+.interventi-elenco {
+    width: 100%;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.interventi-intestazione,
+.intervento-riga {
+    display: grid;
+    grid-template-columns: 45px minmax(120px,1.3fr) minmax(140px,1.5fr) minmax(120px,1.3fr) max-content max-content minmax(100px,.8fr) max-content max-content 36px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+}
+
+.interventi-intestazione {
+    background: #f3f6fa;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid #dce4ef;
+}
+
+.intervento-riga {
+    border-bottom: 1px solid #e8edf4;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.intervento-riga:nth-child(odd) {
+    background: #f8f9fb;
+}
+
+.intervento-riga:last-child {
+    border-bottom: 0;
+}
+
+.intervento-riga > div {
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.intervento-numero,
+.intervento-tipo,
+.intervento-data,
+.intervento-priorita,
+.intervento-situazione {
+    white-space: nowrap;
+}
+
+.intervento-riga .priorita,
+.intervento-riga .situazione {
+    display: inline-block;
+    white-space: nowrap;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.intervento-link {
+    color: #64748b;
+    text-decoration: none;
+}
+
+.intervento-link:hover {
+    color: #089ae9;
+    text-decoration: underline;
+}
+
+.intervento-azioni {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.intervento-azione {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    padding: 8px;
+    text-decoration: none !important;
+    box-sizing: border-box;
+    font-weight: 600;
+}
+
+.azione-apri {
+    background: #1557e8;
+    color: #fff !important;
+}
+
+.azione-chiama {
+    background: #e8f5ec;
+    color: #16803d !important;
+}
+
+.azione-naviga {
+    background: #e8f1ff;
+    color: #1557e8 !important;
+}
+
+.solo-mobile,
+.icona-mobile {
+    display: none !important;
+}
+
+.interventi-vuoto {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+@media(min-width:1200px) {
+
+    .interventi-intestazione,
+    .intervento-riga {
+        grid-template-columns:
+            45px                  /* Numero */
+            minmax(0,1.2fr)       /* Cliente */
+            minmax(0,1.5fr)       /* Indirizzo */
+            minmax(0,1.3fr)       /* Oggetto */
+            100px                 /* Tipo */
+            155px                 /* Data Programmata */
+            minmax(0,1fr)         /* Tecnici */
+            85px                  /* Priorità */
+            120px                 /* Situazione */
+            36px;                 /* Azioni */
+
+        gap: 12px;
+        padding: 14px 12px;
+        box-sizing: border-box;
+        width: 100%;
+        align-items: center;
+    }
+
+    .interventi-intestazione > div,
+    .intervento-riga > div {
+        min-width: 0;
+        text-align: left;
+        word-break: normal;
+        overflow-wrap: break-word;
+    }
+
+    .intervento-tipo,
+    .intervento-data,
+    .intervento-priorita,
+    .intervento-situazione {
+        white-space: nowrap;
+    }
+
+    .intervento-azioni {
+        justify-content: center;
+    }
+
+    .intervento-riga .priorita,
+    .intervento-riga .situazione {
+        display: inline-block;
+        white-space: nowrap;
+    }
+}
+
+@media(max-width:1199px) {
+
+    .interventi-elenco {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 14px;
+        background: transparent;
+        border: 0;
+        overflow: visible;
+    }
+
+    .interventi-intestazione {
+        display: none;
+    }
+
+    .intervento-riga,
+    .intervento-riga:nth-child(odd) {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+            "numero tipo situazione"
+            "cliente cliente cliente"
+            "oggetto oggetto oggetto"
+            "indirizzo indirizzo indirizzo"
+            "data data data"
+            "tecnici tecnici tecnici"
+            "priorita priorita priorita"
+            "azioni azioni azioni";
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid #dce4ef;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.04);
+    }
+
+    .intervento-riga:last-child {
+        border-bottom: 1px solid #dce4ef;
+    }
+
+    .intervento-numero {
+        grid-area: numero;
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .intervento-tipo {
+        grid-area: tipo;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .intervento-situazione {
+        grid-area: situazione;
+        text-align: right;
+    }
+
+    .intervento-cliente {
+        grid-area: cliente;
+        font-size: 19px;
+        color: #14264a;
+    }
+
+    .intervento-cliente .testo-secondario {
+        font-size: 14px;
+        font-weight: 400;
+        margin-top: 6px;
+    }
+
+    .intervento-oggetto {
+        grid-area: oggetto;
+        font-size: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e8edf4;
+    }
+
+    .intervento-indirizzo {
+        grid-area: indirizzo;
+        font-size: 14px;
+    }
+
+    .intervento-indirizzo:empty {
+        display: none;
+    }
+
+    .intervento-data {
+        grid-area: data;
+        white-space: normal;
+    }
+
+    .intervento-tecnici {
+        grid-area: tecnici;
+    }
+
+    .intervento-priorita {
+        grid-area: priorita;
+    }
+
+    .intervento-azioni {
+        grid-area: azioni;
+        display: flex;
+        gap: 8px;
+        border-top: 1px solid #e8edf4;
+        padding-top: 12px;
+        margin-top: 3px;
+    }
+
+    .intervento-azione {
+        flex: 1;
+        flex-direction: column;
+        gap: 6px;
+        min-height: 65px;
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+
+    .intervento-azione i {
+        font-size: 19px;
+    }
+
+    a.solo-mobile {
+        display: flex !important;
+    }
+
+    span.solo-mobile {
+        display: inline !important;
+    }
+
+    .icona-mobile {
+        display: inline-block !important;
+        color: #64748b;
+        width: 20px;
+    }
+
+    .interventi-vuoto {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width:767px) {
+
+    .interventi-elenco {
+        grid-template-columns: minmax(0,1fr);
+        gap: 12px;
+    }
+
+    .intervento-riga {
+        padding: 14px;
+    }
+
+    .intervento-cliente {
+        font-size: 18px;
+    }
+
+}
+
+/* intervento */
+.intervento-form label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.intervento-form input,
+.intervento-form select,
+.intervento-form textarea{
+    width:100%;
+    box-sizing:border-box;
+}
+
+.intervento-form textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+.intervento-form td{
+    vertical-align:top;
+    padding:9px;
+}
+
+.campo-obbligatorio{
+    color:#d32f2f;
+}
+
+.campo-salvato{
+    background-color:#e8f5e9!important;
+}
+
+.campo-errore{
+    background-color:#ffebee!important;
+}
+
+.select-tecnico{
+    flex:1;
+    min-width:220px;
+    height:40px;
+    padding:8px 12px;
+    border:1px solid #d5dce8;
+    border-radius:6px;
+    background-color:#fff;
+    color:#243247;
+    font-size:13px;
+    font-family:inherit;
+    box-sizing:border-box;
+    cursor:pointer;
+}
+
+.select-tecnico:focus{
+    outline:none;
+    border-color:#2196F3;
+    box-shadow:0 0 0 2px rgba(33,150,243,0.12);
+}
+
+.intervento-data-ora{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    width:100%;
+}
+
+.intervento-data-ora input[type="date"]{
+    flex:2;
+    min-width:0;
+    width:65%;
+}
+
+.intervento-data-ora input[type="time"]{
+    flex:1;
+    min-width:0;
+    width:35%;
+}
+
+.intervento-data-ora{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.intervento-data-ora input[type="date"]{
+    width:180px!important;
+    flex:none;
+}
+
+.intervento-data-ora input[type="time"]{
+    width:110px!important;
+    flex:none;
+}
+
+@media(max-width:900px){
+    .intervento-data-ora{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .intervento-data-ora input{
+        width:100%!important;
+    }
+}
+@media(max-width:700px){
+    .intervento-form table,
+    .intervento-form tbody,
+    .intervento-form tr,
+    .intervento-form td{
+        display:block;
+        width:100%!important;
+        box-sizing:border-box;
+    }
+}
+/* INTERVENTO MODULO */
+
+.modulo-intestazione{
+    border-left:5px solid <%=colore%>;
+}
+
+.modulo-griglia{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+}
+
+.modulo-campo{
+    min-width:0;
+}
+
+.modulo-campo label{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.modulo-campo input:not([type="checkbox"]):not([type="radio"]),
+.modulo-campo select,
+.modulo-campo textarea{
+    width:100%;
+    box-sizing:border-box;
+}
+
+.modulo-campo textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+.modulo-campo-intero{
+    grid-column:1/-1;
+}
+
+.modulo-valore{
+    padding:10px 12px;
+    background:#f5f7fa;
+    border:1px solid #e2e8f0;
+    border-radius:5px;
+    overflow-wrap:anywhere;
+}
+
+.modulo-sezione{
+    margin-bottom:15px;
+}
+
+.modulo-sezione-titolo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+    user-select:none;
+}
+
+.modulo-sezione-titolo .modulo-freccia{
+    margin-left:auto;
+    transition:transform .2s;
+}
+
+.modulo-sezione-titolo.chiuso .modulo-freccia{
+    transform:rotate(-90deg);
+}
+
+.modulo-sezione-contenuto{
+    padding-top:10px;
+}
+
+.modulo-checkbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:normal !important;
+    background:#fff;
+}
+
+.modulo-checkbox input{
+    width:20px;
+    height:20px;
+    margin:0;
+    flex-shrink:0;
+    accent-color:<%=colore%>;
+}
+
+.modulo-checkbox.selezionato{
+    background:#eaf8ee;
+    border-color:#82c995;
+}
+
+.modulo-opzioni{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.modulo-opzioni .modulo-checkbox{
+    flex:1 1 140px;
+}
+
+.modulo-si-no{
+    display:flex;
+    gap:10px;
+}
+
+.modulo-si-no label{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:12px 20px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.modulo-si-no input{
+    width:18px;
+    height:18px;
+    margin:0;
+}
+
+.modulo-checklist-voce{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:14px;
+    margin-bottom:8px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.modulo-checklist-voce input{
+    width:22px;
+    height:22px;
+    margin:0;
+    flex-shrink:0;
+    accent-color:#28a745;
+}
+
+.modulo-checklist-voce.selezionato{
+    background:#eaf8ee;
+    border-color:#82c995;
+}
+
+.modulo-progress{
+    height:12px;
+    background:#e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+    margin:10px 0 15px;
+}
+
+.modulo-progress-bar{
+    height:100%;
+    background:#28a745;
+    transition:width .3s;
+}
+
+.campo-salvato{
+    border-color:#28a745 !important;
+    background-color:#effcf1 !important;
+}
+
+.campo-errore{
+    border-color:#dc3545 !important;
+    background-color:#fff0f0 !important;
+}
+
+@media(max-width:767px){
+
+    .modulo-griglia{
+        grid-template-columns:1fr;
+        gap:12px;
+    }
+
+    .modulo-opzioni .modulo-checkbox{
+        flex:1 1 100%;
+    }
+
+    .modulo-campo input,
+    .modulo-campo select,
+    .modulo-campo textarea{
+        font-size:16px;
+    }
+
+    .modulo-sezione-titolo{
+        font-size:17px;
+    }
+
+}
+
+.modulo-campo{
+    min-width:0;
+}
+
+.modulo-campo label{
+    display:block;
+    font-size:14px;
+    font-weight:600;
+    color:#24364b;
+    margin-bottom:7px;
+}
+
+.modulo-campo input:not([type="checkbox"]):not([type="radio"]),
+.modulo-campo select,
+.modulo-campo textarea{
+    width:100%;
+    min-height:42px;
+    padding:10px 12px;
+    box-sizing:border-box;
+    border:1px solid #cdd6e1;
+    border-radius:6px;
+    background-color:#fff;
+    color:#24364b;
+    font-family:inherit;
+    font-size:15px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+}
+
+.modulo-campo input:focus,
+.modulo-campo select:focus,
+.modulo-campo textarea:focus{
+    border-color:#089ae9;
+    box-shadow:0 0 0 3px rgba(8,154,233,.12);
+}
+
+.modulo-campo input::placeholder,
+.modulo-campo textarea::placeholder{
+    color:#9ca3af;
+}
+
+.modulo-campo textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.modulo-campo select{
+    cursor:pointer;
+}
+
+.modulo-griglia{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px 20px;
+}
+
+@media(max-width:767px){
+    .modulo-griglia{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    .modulo-campo input,
+    .modulo-campo select,
+    .modulo-campo textarea{
+        font-size:16px;
+        min-height:46px;
+    }
+}
+
+label.modulo-checkbox {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    min-height: 60px;
+    padding: 12px;
+    box-sizing: border-box;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+label.modulo-checkbox input[type="checkbox"],
+label.modulo-checkbox input[type="radio"] {
+    display: block !important;
+    position: static !important;
+    width: 26px !important;
+    height: 26px !important;
+    min-width: 26px !important;
+    flex: 0 0 26px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+    transform: none !important;
+    align-self: center !important;
+    cursor: pointer;
+}
+
+label.modulo-checkbox span {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* SITUAZIONI INTERVENTO */
+.situazioni-intervento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.situazione-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: var(--colore-situazione);
+    border: 1px solid var(--colore-situazione);
+    border-radius: 6px;
+    padding: 10px 16px;
+    min-height: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.situazione-btn:hover {
+    background: #f2f4f7;
+}
+
+.situazione-btn.selezionato {
+    background: var(--colore-situazione);
+    color: #ffffff;
+}
+
+.situazione-btn.selezionato::before {
+    content: "\2713";
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+@media(max-width:767px) {
+    .situazione-btn {
+        flex: 1 1 auto;
+        min-height: 46px;
+        padding: 12px;
+    }
+}
+
+
+/* BARRA FIXED MOBILE INTERVENTO **/
+#barra_fixed_tecnico{
+    display: none;
+}
+
+@media(max-width:767px){
+
+    #barra_fixed_tecnico  {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 10px;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        background: #fff;
+        border-top: 1px solid #dce4ef;
+        box-shadow: 0 -4px 15px rgba(0,0,0,.12);
+        box-sizing: border-box;
+        display: block;
+    }
+
+    .barra-fixed-riga {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .barra-fixed-riga:empty {
+        display: none;
+    }
+
+    .barra-fixed-riga > a,
+    .barra-fixed-riga > button {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 0;
+        gap: 6px;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px;
+        margin: 0 !important;
+        float: none !important;
+        font-size: 14px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    #barra_fixed_riga_3 .situazioni-intervento {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 8px;
+        margin: 0 !important;
+    }
+
+    #barra_fixed_riga_3 .situazione-btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+        margin: 0 !important;
+        font-size: 14px;
+    }
+}
+
+@media(max-width:767px){
+
+    #barra_fixed_tecnico {
+        gap: 8px !important;
+        padding: 10px !important;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    #barra_fixed_tecnico .barra-fixed-riga,
+    #barra_fixed_tecnico .situazioni-intervento {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 8px !important;
+        width: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none;
+        box-sizing: border-box;
+    }
+
+    #barra_fixed_tecnico .barra-fixed-riga:empty {
+        display: none;
+    }
+
+    #barra_fixed_tecnico .barra-fixed-riga > a,
+    #barra_fixed_tecnico .barra-fixed-riga > button,
+    #barra_fixed_tecnico .situazione-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 0 !important;
+        width: 0 !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 46px !important;
+        min-height: 46px !important;
+        padding: 8px !important;
+        margin: 0 !important;
+        gap: 6px;
+        float: none !important;
+        font-size: 14px !important;
+        font-weight: 600;
+        border-radius: 6px !important;
+        text-align: center;
+        box-sizing: border-box !important;
+    }
+}
+
+@media(max-width:767px){
+
+    #barra_fixed_tecnico,
+    #barra_fixed_tecnico .barra-fixed-riga,
+    #barra_fixed_tecnico .situazioni-intervento {
+        gap: 0 !important;
+    }
+
+    /* Spazio verticale tra le righe */
+    #barra_fixed_tecnico .barra-fixed-riga + .barra-fixed-riga {
+        margin-top: 8px !important;
+    }
+
+    /* Spazio orizzontale tra i pulsanti */
+    #barra_fixed_tecnico .barra-fixed-riga > a + a,
+    #barra_fixed_tecnico .barra-fixed-riga > button + a,
+    #barra_fixed_tecnico .barra-fixed-riga > a + button,
+    #barra_fixed_tecnico .barra-fixed-riga > button + button,
+    #barra_fixed_tecnico .situazione-btn + .situazione-btn {
+        margin-left: 8px !important;
+    }
+}
+
+/* COLORI */
+.pulsante.rosso       { background-color: #dc3545; color: #fff; }
+.pulsante.verde       { background-color: #28a745; color: #fff; }
+.pulsante.blu         { background-color: #2563eb; color: #fff; }
+.pulsante.azzurro     { background-color: #089ae9; color: #fff; }
+.pulsante.arancio     { background-color: #ea580c; color: #fff; }
+.pulsante.giallo      { background-color: #facc15; color: #333; }
+.pulsante.ocra        { background-color: #b8860b; color: #fff; }
+.pulsante.viola       { background-color: #7c3aed; color: #fff; }
+.pulsante.rosa        { background-color: #db2777; color: #fff; }
+.pulsante.granata     { background-color: #881337; color: #fff; }
+.pulsante.turchese    { background-color: #0d9488; color: #fff; }
+.pulsante.marrone     { background-color: #795548; color: #fff; }
+.pulsante.grigio      { background-color: #64748b; color: #fff; }
+.pulsante.nero        { background-color: #212529; color: #fff; }
+
+.pulsante:hover {
+    filter: brightness(0.90);
 }

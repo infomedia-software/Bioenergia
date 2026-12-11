@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="<%=Utility.url%>/css/stile.css?v=2.6">
+<link rel="stylesheet" href="<%=Utility.url%>/css/stile.css?v=3.5">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -165,6 +165,35 @@
         });
     }
     
+    function function_modifica_intervento(id_intervento,campo,new_valore,refresh){
+        if(refresh=="si")
+            mostra_loader("Operazione in corso...");
+        $.ajax({
+            type:"POST",
+            url:"<%=Utility.url%>/interventi/__modifica_intervento.jsp",
+            data:{
+                id_intervento:id_intervento,
+                campo_da_modificare:campo,
+                new_valore:new_valore
+            },
+            dataType:"html",
+            success:function(msg){
+                if(refresh=="si")
+                    aggiorna_intervento();
+            },
+            error:function(){
+                alert("Errore durante la modifica del intervento");
+            }
+        });
+    }
+    
+    function seleziona_situazione_intervento(pulsante,id_situazione,id_intervento){
+        if($("#id_situazione").val()===id_situazione){
+            return;
+        }
+        $(".situazioni-intervento .situazione-btn").prop("disabled",true);
+        function_modifica_intervento(id_intervento,"id_situazione",id_situazione,"si");
+    }
              
     function controlla_campi_vuoti(){
         $("input, select, textarea").each(function(){

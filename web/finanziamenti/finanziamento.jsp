@@ -101,7 +101,7 @@
                     <td>Stato</td>
                     <td>
                         <label>
-                            <select id="id_situazione" class="no_controllo" onchange="modifica_finanziamento(this);">                                    
+                            <select id="id_situazione" class="no_controllo" style="pointer-events: auto;" onchange="modifica_finanziamento(this);">                                    
                                 <% for(Item sit:GestioneItems.getIstanza().ricerca("finanziamento", "id_situazione")){%>
                                     <option value="<%=sit.getId()%>" <%=Utility.selected_se_uguali(sit.getId(), f.getId_situazione()+"")%>><%=sit.getValore()%></option>
                                 <%}%>
@@ -333,7 +333,7 @@
                 <tr>
                     <td>
                         <label>Tipo di contratto</label><br>
-                        <select id="tipo_contratto" name="tipo_contratto" onchange="modifica_finanziamento(this);">
+                        <select id="tipo_contratto" name="tipo_contratto" refresh="si" onchange="modifica_finanziamento(this);">
                             <option value="">Seleziona...</option>
                             <%
                                 String contratto=Utility.elimina_null(f.getTipo_contratto());
@@ -346,7 +346,7 @@
                     </td>
                     <td>
                         <label>Scadenza contratto (MM/AA)</label><br>
-                        <input type="text" id="scadenza_contratto" name="scadenza_contratto" placeholder="MM/AA" value="<%=Utility.elimina_null(f.getScadenza_contratto())%>" onchange="modifica_finanziamento(this);">
+                        <input type="text" id="scadenza_contratto" <% if(!f.getTipo_contratto().equals("Tempo determinato")){%> class="no_controllo"<%}%> name="scadenza_contratto" placeholder="MM/AA" value="<%=Utility.elimina_null(f.getScadenza_contratto())%>" onchange="modifica_finanziamento(this);">
                     </td>
                     <td>
                         <label>Professione</label><br>

@@ -64,7 +64,7 @@ public class GestioneSoggetto {
             if (offset >= 0) {
                 query += " LIMIT " + offset+","+Utility.righe_pagina;
             }
-            System.out.println("query.-->"+query);
+
             conn = DBConnection.getConnection();
             stmt = conn.prepareStatement(query);
             rs = stmt.executeQuery();
@@ -85,6 +85,7 @@ public class GestioneSoggetto {
                 soggetto.setData_nascita(rs.getString("data_nascita"));
                 soggetto.setLuogo_nascita(rs.getString("luogo_nascita"));
                 soggetto.setRuolo(rs.getString("ruolo"));
+                soggetto.setCategoria(rs.getString("categoria"));
                 soggetto.setRagione_sociale(rs.getString("ragione_sociale"));
                 soggetto.setAlias(rs.getString("alias"));
                 soggetto.setNome(rs.getString("nome"));
@@ -143,5 +144,13 @@ public class GestioneSoggetto {
             }
 
         return toReturn;
+    }
+    
+    public ArrayList<Soggetto> tecnici(String query_input){
+        String query=" UPPER(soggetto.ruolo)='TECNICO' ";
+        if(!query_input.equals(""))
+            query+=" AND "+query_input;
+        ArrayList<Soggetto> to_return=ricerca_soggetto(query, " cognome ASC, nome ASC ", 0);
+        return to_return;
     }
 }

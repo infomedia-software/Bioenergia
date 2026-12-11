@@ -1,3 +1,4 @@
+<%@page import="beans.Intervento"%>
 <%@page import="java.util.ArrayList"%>
 <%@page import="beans.Soggetto"%>
 <%@page import="enums.SoggettoTipologia"%>
@@ -24,10 +25,16 @@
 
     if(lista_soggetti.size()==1){
         Soggetto utente=lista_soggetti.get(0);
-
         session.setAttribute("utente",utente);
-
-        response.sendRedirect(Utility.url+"/documenti/index.jsp?tipo=contratto");
+        if(!utente.is_tecnico())
+            response.sendRedirect(Utility.url+"/documenti/index.jsp?tipo=contratto");
+        else{
+            if(utente.getCategoria().equals("")){
+                response.sendRedirect(Utility.url+"/interventi/index.jsp?tipologia="+Intervento.tipologia_ticket);
+            }else{
+                response.sendRedirect(Utility.url+"/interventi/index.jsp?tipologia="+Intervento.tipologia_sopralluogo);
+            }
+        }
         return;
     }
 

@@ -7,7 +7,7 @@
 <!DOCTYPE html>
 <%
     String cerca=Utility.elimina_null(request.getParameter("cerca")).trim();
-
+    String ruolo=Utility.elimina_null(request.getParameter("ruolo")).trim();
     int pagina=1;
     try{
         pagina=Integer.parseInt(Utility.elimina_null(request.getParameter("pagina")));
@@ -23,6 +23,10 @@
         String cerca_sql=cerca.replace("'","''");
         query+=" AND (soggetto.codice LIKE '%"+cerca_sql+"%' OR soggetto.nome LIKE '%"+cerca_sql+"%' OR soggetto.cognome LIKE '%"+cerca_sql+"%' OR CONCAT(soggetto.nome,' ',soggetto.cognome) LIKE '%"+cerca_sql+"%' OR CONCAT(soggetto.cognome,' ',soggetto.nome) LIKE '%"+cerca_sql+"%' OR soggetto.telefono LIKE '%"+cerca_sql+"%' OR soggetto.cellulare LIKE '%"+cerca_sql+"%' OR soggetto.email LIKE '%"+cerca_sql+"%')";
     }
+    if(!ruolo.equals(""))
+        query+=" AND ruolo="+Utility.is_null(ruolo);
+    else
+        query+=" AND ruolo!='TECNICO'";
 
     int totale_record=0;
     try{
@@ -37,19 +41,26 @@
     }
 
     ArrayList<Soggetto> lista_utente=GestioneSoggetto.getIstanza().ricerca_soggetto(query,"soggetto.cognome ASC, soggetto.nome ASC",offset);
+    String titolo="Utenti";
+    if(ruolo.equals("TECNICO")) { 
+        titolo="Tecnici";
+    }
 %>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>Utenti | <%=Utility.nome_software%></title>
+        <title><%=titolo%> | <%=Utility.nome_software%></title>
         <jsp:include page="../_importazioni.jsp"></jsp:include>
         <script type="text/javascript">
-            function nuovo_utente(){
+            function nuovo_utente(ruolo){
                 mostra_loader("Creazione in corso...");
                 $.ajax({
                     type:"POST",
                     url:"<%=Utility.url%>/soggetto/__nuovo_soggetto.jsp",
-                    data:{tipologia:"UTENTE"},
+                    data:{
+                        tipologia:"UTENTE",
+                        ruolo: '<%=ruolo%>'  
+                    },
                     success:function(id_soggetto){
                         id_soggetto=$.trim(id_soggetto);
                         location.href="<%=Utility.url%>/utente/utente.jsp?id_utente="+id_soggetto;
@@ -77,7 +88,7 @@
         <div id="container">
             <jsp:include page="../_menu.jsp"></jsp:include>
             <div id="content">
-                <h1>Utenti</h1>
+                <h1><%=titolo%></h1>
                 <div class="box">
                     <form id="form_ricerca" method="get" action="lista_utente.jsp" onsubmit="mostra_loader('Ricerca in corso...')">
                         <input type="hidden" id="pagina" name="pagina" value="<%=pagina%>">
@@ -87,17 +98,22 @@
                             <%if(!cerca.equals("")){%>
                             <button type="button" class="pulsante_invertito" onclick="azzera_ricerca()"><i class="fa-solid fa-rotate-left"></i> Azzera</button>
                             <%}%>
-                            <button type="button" class="pulsante" onclick="nuovo_utente()"><i class="fa-solid fa-plus"></i> Nuovo utente</button>
+                            <button type="button" class="pulsante" onclick="nuovo_utente()"><i class="fa-solid fa-plus"></i> Nuovo <% if(ruolo.equals("")){%>Utente<%}else{%><%=ruolo.toLowerCase()%><%}%></button>
                         </div>
                     </form>
                 </div>
 
-                <div style="margin-bottom:10px;">Utenti trovati: <strong><%=totale_record%></strong></div>
+                <div style="margin-bottom:10px;"><%=titolo%> trovati: <strong><%=totale_record%></strong></div>
                 <div class="box">
                 <table>
                     <thead>
                         <tr>
-                            <th>Ruolo</th>
+                            <% if(ruolo.equals("TECNICO")){%>
+                                <th>Ditta</th>
+                            <%}%>
+                            <% if(ruolo.equals("")){%>
+                                <th>Ruolo</th>
+                            <%}%>
                             <th>Cognome</th>
                             <th>Nome</th>
                             <th>Telefono</th>
@@ -108,7 +124,12 @@
                     <tbody>
                         <%for(Soggetto utente:lista_utente){%>
                         <tr>
-                            <td><%=Utility.elimina_null(utente.getRuolo())%></td>
+                            <% if(ruolo.equals("TECNICO")){%>
+                                <td><%=utente.getRagione_sociale()%></td>
+                            <%}%>
+                            <% if(ruolo.equals("")){%>
+                                <td><%=Utility.elimina_null(utente.getRuolo())%></td>
+                            <%}%>
                             <td><%=Utility.elimina_null(utente.getCognome())%></td>
                             <td><%=Utility.elimina_null(utente.getNome())%></td>
                             <td><%=Utility.elimina_null(utente.getTelefono())%></td>

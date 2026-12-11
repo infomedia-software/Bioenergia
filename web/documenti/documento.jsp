@@ -1,3 +1,4 @@
+<%@page import="beans.Intervento"%>
 <%@page import="gestioneDB.GestioneFinanziamento"%>
 <%@page import="beans.Finanziamento"%>
 <%@page import="beans.Item"%>
@@ -37,7 +38,7 @@
             if(aggiornamento_intestazione)
                 return;
 
-            if(inField.getAttribute("refresh")=="si" || inField.id=="stato"){
+            if(inField.getAttribute("reload")=="si" || inField.getAttribute("refresh")=="si" || inField.id=="stato"){
                 mostra_loader("Operazione in corso...");
             }
 
@@ -63,6 +64,10 @@
 
                     if(inField.getAttribute("refresh")=="si"){
                         aggiorna_documento_intestazione(inField);
+                    }
+                    
+                    if(inField.getAttribute("reload")=="si"){
+                        location.reload();
                     }
                 },
                 error: function(){
@@ -368,8 +373,51 @@
                 }
             });    
         }
+        
+        function mostra_tab_contratto(tab,elemento){
+            $(".contenuto-tab-contratto").hide();
+            $("#tab_contratto_"+tab).show();
+
+            $(".tabs-contratto .tab").removeClass("attivo");
+            $(elemento).addClass("attivo");
+        }
+        
+        function aggiungi_sopralluogo(sottotipologia){
+            mostra_loader("Operazione in corso...");
+            $.ajax({
+                type: "POST",
+                url: "<%=Utility.url%>/interventi/__aggiungi_intervento.jsp",
+                data: {
+                    id_contratto: '<%=id_documento%>',
+                    tipologia: '<%=Intervento.tipologia_sopralluogo%>',
+                    sottotipologia: sottotipologia
+                },
+                dataType: "html",
+                success: function(msg){
+                    location.href="<%=Utility.url%>/interventi/intervento.jsp?id_intervento="+msg;
+                },
+                error: function(){
+                    alert("Errore durante il salvataggio aggiungi intervento");
+                }
+            });    
+        }
             
-        </script>
+            
+        function mostra_sopralluoghi_contratto(elemento){
+            mostra_tab_contratto("sopralluoghi",elemento);
+            $("#elenco_sopralluoghi").html('<div style="padding:20px;text-align:center;"><i class="fa-solid fa-spinner fa-spin"></i> Caricamento sopralluoghi...</div>');
+            $("#elenco_sopralluoghi").load("<%=Utility.url%>/interventi/_interventi.jsp",{
+                tipologia:"<%=Intervento.tipologia_sopralluogo%>",
+                id_contratto:"<%=id_documento%>"
+            },function(response,status,xhr){
+                if(status==="error"){
+                    $("#elenco_sopralluoghi").html('<div style="padding:15px;color:red;">Errore durante il caricamento dei sopralluoghi.</div>');
+                    console.error("Errore caricamento sopralluoghi:",xhr.status,xhr.statusText);
+                }
+
+            });
+        }
+    </script>
         
     </head>
     <body>
@@ -386,17 +434,24 @@
                     <i class="fa-solid fa-trash"></i>Cancella
                 </button>
                     
-                <% if(d.is_contratto_accumulo() || d.is_contratto_fotovoltaico() || d.is_contratto_fotovoltaico_accumulo() || d.is_contratto_fotovoltaico_accumulo_conto_termico()){%>
-                    <button class="pulsante float-right" style="background:#e67e22;color:white;" onclick="window.open('<%=Utility.url%>/pdf/documento/pdf_documento.jsp?id_documento=<%=id_documento%>')">
-                        <i class="fa-solid fa-file-contract"></i> PDF <% if(d.is_contratto_accumulo()){%>ACCUMULO<%}else{%> FOTOVOLTAICO<%}%>
-                    </button>
-                <%}%>
+                
+                <button class="pulsante float-right" style="background:#e67e22;color:white;" onclick="window.open('<%=Utility.url%>/pdf/documento/pdf_documento.jsp?id_documento=<%=id_documento%>')">
+                    <i class="fa-solid fa-file-contract"></i> PDF CONTRATTO
+                </button>
+                
                 <% if(d.is_contratto_conto_termico() || d.is_contratto_fotovoltaico_accumulo_conto_termico()){%>
                     <button class="pulsante float-right" style="background:#16a34a;color:white;" onclick="window.open('<%=Utility.url%>/pdf/conto_termico/pdf_conto_termico.jsp?id_documento=<%=id_documento%>')">
                         <i class="fa-solid fa-file-pdf"></i> PDF CONTO TERMICO
                     </button>
                 <%}%>
             </div>
+            <div class="box">
+                <div class="tabs-contratto">
+                    <button type="button" class="tab attivo" onclick="mostra_tab_contratto('dettagli',this);"><i class="fa-solid fa-file-contract"></i> Dettagli</button>
+                    <button type="button" class="tab" onclick="mostra_sopralluoghi_contratto(this);"><i class="fa-solid fa-clipboard-check"></i> Sopralluoghi</button>
+                </div>
+            </div>
+            <div id="tab_contratto_dettagli" class="contenuto-tab-contratto">
             <div class="box">
                 <table>
                       <tr>
@@ -776,6 +831,30 @@
                             <td><button type="button" class="rosso pulsante_small" campo="stato" value="-1" refresh="si" onclick="modifica_riga(this,'<%=r.getId()%>')"><i class="fa-solid fa-trash"></i></button></td>
                         </tr>
                         <%i++;}%>
+                           <tr>
+                                <th></th>
+                                <th>Aliquota %</th>
+                                <td>
+                                    <input type="number" reload="si" style="text-align: right;" value="<%=Utility.elimina_zero(d.getAliquota())%>" id="aliquota" onchange="modifica_documento(this)">
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th>IMPONIBILE</th>
+                                <td class="text-right">
+                                    <%=Utility.formatta_prezzo(d.getImponibile())%>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th>IVA</th>
+                                <td class="text-right">
+                                    <%=Utility.formatta_prezzo(d.getIva())%>
+                                </td>
+                                <td></td>
+                            </tr>
                         <tr>
                             <th></th>
                             <th>TOTALE</th>
@@ -1425,6 +1504,25 @@
                     </table>
                 </div>        
                 <%}%>
+            </div>
+            
+            <div id="tab_contratto_sopralluoghi" class="contenuto-tab-contratto" style="display:none;">
+                <div class="box">
+                    <h2><i class="fa-solid fa-clipboard-check"></i> Sopralluoghi del contratto</h2>
+                    <div class="height-10"></div>
+                    <button type="button" class="pulsante verde float-right" onclick="aggiungi_sopralluogo('<%=Intervento.sottotipologia_idraulico%>');"><i class="fa-solid fa-plus"></i> Nuovo Sopralluogo Idraulico</button>
+                    <button type="button" class="pulsante verde float-right" onclick="aggiungi_sopralluogo('<%=Intervento.sottotipologia_elettrico%>');"><i class="fa-solid fa-plus"></i> Nuovo Sopralluogo Elettrico</button>
+                    <div class="clear"></div>
+
+                    <div id="elenco_sopralluoghi">
+                        
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            
+            
             </div>
         </div>          
     </body>

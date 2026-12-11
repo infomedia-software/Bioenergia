@@ -620,7 +620,7 @@
             
                     <div class="height-10"></div>
                     
-                    <!--div class="col_100">
+                    <div class="col_100">
                         <table>
                             <tr>
                                 <td>
@@ -629,7 +629,7 @@
                                 </td>
                             </tr>
                         </table>
-                    </div-->
+                    </div>
                 </div>
                 <div class="clear"></div>
                 
