@@ -45,13 +45,13 @@
     if(i!=null)
         title=i.toString();
     
-    if(campo_da_modificare.equals("firma_mandante"))
+    if(campo_da_modificare.equals("firma_mandante") && d!=null)
         firma=d.getFirma_mandante();
     
-    if(campo_da_modificare.equals("firma_garante"))
+    if(campo_da_modificare.equals("firma_garante") && f!=null)
         firma=f.getFirma_garante();
     
-    if(campo_da_modificare.equals("firma_cliente"))
+    if(campo_da_modificare.equals("firma_cliente") && i!=null)
         firma=i.getFirma_cliente();
 %>
 
