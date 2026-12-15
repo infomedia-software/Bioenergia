@@ -26,9 +26,12 @@
     if(lista_soggetti.size()==1){
         Soggetto utente=lista_soggetti.get(0);
         session.setAttribute("utente",utente);
-        if(!utente.is_tecnico())
-            response.sendRedirect(Utility.url+"/documenti/index.jsp?tipo=contratto");
-        else{
+        if(!utente.is_tecnico()){
+            if(utente.getRuolo().equals("GESTORE_SOPRALLUOGHI"))
+                response.sendRedirect(Utility.url+"/interventi/index.jsp?tipologia=SOPRALLUOGO");
+            else
+                response.sendRedirect(Utility.url+"/documenti/index.jsp?tipo=contratto");
+        }else{
             if(utente.getCategoria().equals("")){
                 response.sendRedirect(Utility.url+"/interventi/index.jsp?tipologia="+Intervento.tipologia_ticket);
             }else{

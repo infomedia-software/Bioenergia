@@ -12,7 +12,7 @@
 <!DOCTYPE html>
 <%
     Soggetto utente=(Soggetto)session.getAttribute("utente");
-    boolean amministratore=utente!=null && (utente.is_amministratore() || utente.is_gestore());
+    boolean amministratore=utente!=null && (utente.is_amministratore() || utente.is_gestore() || utente.getRuolo().equals("GESTORE_SOPRALLUOGHI"));
     String tipo=Utility.elimina_null(request.getParameter("tipo")).trim();
     String cerca=Utility.elimina_null(request.getParameter("cerca")).trim();
     String id_soggetto=Utility.elimina_null(request.getParameter("id_soggetto")).trim();
