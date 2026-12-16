@@ -222,7 +222,7 @@
                                 <label>Gestore</label>
                                 <select name="id_autore">
                                     <option value=""></option>
-                                    <% for(Soggetto u:GestioneSoggetto.getIstanza().ricerca_soggetto(" tipologia='UTENTE' and (ruolo='AMMINISTRATORE' OR ruolo='GESTORE_SOPRALLUOGHI') ", "", -1)){%>
+                                    <% for(Soggetto u:GestioneSoggetto.getIstanza().ricerca_soggetto(" tipologia='UTENTE' and (ruolo='AMMINISTRATORE' OR ruolo='GESTORE') ", "", -1)){%>
                                         <option value="<%=u.getId()%>" <%=Utility.selected_se_uguali(u.getId(), id_autore)%>><%=u.getCognome()%> <%=u.getNome()%></option>
                                     <%}%>
                                 </select>
