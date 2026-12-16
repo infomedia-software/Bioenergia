@@ -46,7 +46,7 @@
     <tr>
         <td>
             <label>Descrizione</label>
-            <textarea id="descrizione" <% if(utente.is_tecnico()){%>class="pointer_events_none"<%}%> onchange="modifica_intervento(this);"><%=Utility.elimina_null(i.getDescrizione())%></textarea>
+            <textarea id="descrizione" <% if(utente.is_tecnico()){%>class="pointer_events_none"<%}%> onchange="modifica_intervento(this);"><%=Utility.elimina_null(Utility.standardizza_testo_textarea(i.getDescrizione()))%></textarea>
         </td>
     </tr>
 
