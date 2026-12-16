@@ -31,6 +31,7 @@
     String sottotipologia=Utility.elimina_null(request.getParameter("sottotipologia")).trim();
     String priorita=Utility.elimina_null(request.getParameter("priorita")).trim();
     String id_tecnico=Utility.elimina_null(request.getParameter("id_tecnico")).trim();
+    String id_autore=Utility.elimina_null(request.getParameter("id_autore")).trim();
     String data_programmata_da=Utility.elimina_null(request.getParameter("data_programmata_da")).trim();
     String data_programmata_a=Utility.elimina_null(request.getParameter("data_programmata_a")).trim();
     
@@ -87,7 +88,9 @@
     if(!id_tecnico.equals(""))
         query+=" AND EXISTS (SELECT 1 FROM intervento_tecnico AS it_ricerca WHERE it_ricerca.id_intervento=intervento.id AND it_ricerca.id_tecnico="+id_tecnico+")";
 
-
+    if(!id_autore.equals(""))
+        query+=" AND intervento.id_autore="+Utility.is_null(id_autore);
+    
     // Filtro data programmata
     if(!data_programmata_da.equals(""))
         query+=" AND DATE(data_programmata)>='"+data_programmata_da+"'";
@@ -215,6 +218,16 @@
                         </div>
                         <%}%>
                         <%if(amministratore){%>
+                            <div class="filtro">
+                                <label>Gestore</label>
+                                <select name="id_autore">
+                                    <option value=""></option>
+                                    <% for(Soggetto u:GestioneSoggetto.getIstanza().ricerca_soggetto(" tipologia='UTENTE' and (ruolo='AMMINISTRATORE' OR ruolo='GESTORE_SOPRALLUOGHI') ", "", -1)){%>
+                                        <option value="<%=u.getId()%>" <%=Utility.selected_se_uguali(u.getId(), id_autore)%>><%=u.getCognome()%> <%=u.getNome()%></option>
+                                    <%}%>
+                                </select>
+                            </div>
+                        
                             <div class="filtro">
                                 <label>Tecnico</label>
                                 <select name="id_tecnico">

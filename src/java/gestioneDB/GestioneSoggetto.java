@@ -8,6 +8,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import utility.GestioneErrori;
 import utility.Utility;
 
@@ -152,5 +154,13 @@ public class GestioneSoggetto {
             query+=" AND "+query_input;
         ArrayList<Soggetto> to_return=ricerca_soggetto(query, " cognome ASC, nome ASC ", 0);
         return to_return;
+    }
+    
+    public Map<String,Soggetto> mappa_utenti(String query_inuput){
+        Map<String, Soggetto> toReturn=new LinkedHashMap<String,Soggetto>();
+        for(Soggetto u:ricerca_soggetto(" tipologia='UTENTE' AND stato='1' ", "", -1)){
+            toReturn.put(u.getId(), u);
+        }
+        return toReturn;
     }
 }

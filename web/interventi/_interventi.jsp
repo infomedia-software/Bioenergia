@@ -50,7 +50,7 @@
 
     int totale_pagine=(int)Math.ceil((double)totale_record/Utility.righe_pagina);
     ArrayList<Intervento> lista_interventi=GestioneIntervento.getIstanza().ricerca_intervento(query,ordinamento,offset);
-    
+    Map<String,Soggetto> mappa_utenti=GestioneSoggetto.getIstanza().mappa_utenti("");
 %>
 
 
@@ -66,6 +66,7 @@
         <div>N.</div>
         <div>Cliente</div>
         <div>Indirizzo</div>
+        <div>Gestore</div>
         <div>Oggetto</div>
         <div><% if(sopralluogo){%>Tipo<%}%></div>
         <div>Data Programmata</div>
@@ -119,6 +120,14 @@
             <div class="intervento-indirizzo">
                 <%if(!indirizzo.equals("")){%>
                     <a class="intervento-link" href="<%=url_maps%>" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot" style="color:#089ae9;"></i> <%=indirizzo%></a>
+                <%}%>
+            </div>
+            
+            <div class="intervento-autore">
+                <% if(!i.getId_autore().equals("")){%>
+                    <% if(mappa_utenti.get(i.getId_autore())!=null){%>  
+                        <%=mappa_utenti.get(i.getId_autore())%>
+                    <%}%>
                 <%}%>
             </div>
 

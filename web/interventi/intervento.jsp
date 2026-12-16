@@ -354,6 +354,23 @@
                 <!-- ASSEGNAZIONE -->
                 <% if(!utente.is_tecnico()){%>
                     <div class="box intervento-form" id="box_tecnici">
+                        <table>
+                            <tr>
+                                <td>
+                                    <label>Gestore</label>
+                                    <select id="id_autore" onchange="modifica_intervento(this);">
+                                        <option value=""></option>
+                                        <% for(Soggetto u:GestioneSoggetto.getIstanza().ricerca_soggetto(" tipologia='UTENTE' and (ruolo='AMMINISTRATORE' OR ruolo='GESTORE_SOPRALLUOGHI') ", "", -1)){%>
+                                            <option value="<%=u.getId()%>" <%=Utility.selected_se_uguali(u.getId(), i.getId_autore())%>><%=u.getCognome()%> <%=u.getNome()%></option>
+                                        <%}%>
+                                    </select>
+                                </td>
+                            </tr>
+                            
+                        </table>
+                        
+                        
+                        
                         <h2><i class="fa-solid fa-users-gear"></i> Assegnazione</h2>
                         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px;" >
                             <select id="id_tecnico" class="select-tecnico">
