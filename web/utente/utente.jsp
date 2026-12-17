@@ -9,7 +9,7 @@
     
     Soggetto utente_sessione=(Soggetto)session.getAttribute("utente");
     
-    if(!utente_sessione.is_amministratore() && !utente_sessione.is_gestore()){
+    if(utente_sessione.is_tecnico()){
         response.sendRedirect(Utility.url+"/errore.jsp?errore=Account%20non%20abilitato");
         return;
     }
