@@ -77,7 +77,7 @@
             <span>Sopralluoghi</span>
         </a>
     <%}%>
-    <% if(utente.is_amministratore() || utente.is_gestore()){%>
+    <% if(!utente.is_tecnico()){%>
     <div class="menu-gruppo <%=menu_anagrafiche ? "aperto" : ""%>">
         <a href="javascript:void(0);" class="menu-voce" onclick="$(this).closest('.menu-gruppo').toggleClass('aperto');">
             <i class="fa-solid fa-address-book"></i>
@@ -97,7 +97,7 @@
                 <span>Utenti</span>
             </a>
             <%}%>
-            <%if(utente.is_amministratore() || utente.is_gestore()){%>
+            <%if(utente.is_amministratore() || utente.is_gestore() || utente.getRuolo().equals("GESTORE_SOPRALLUOGHI")){%>
             <a href="<%=Utility.url%>/utente/lista_utente.jsp?ruolo=TECNICO" class="<%=pagina.endsWith("lista_utente.jsp?ruolo=TECNICO") ? "attivo" : ""%>">
                 <i class="fa-solid fa-user-gear"></i>
                 <span>Tecnici</span>
